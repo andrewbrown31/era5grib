@@ -1,6 +1,14 @@
 # era5grib
 Convert [NCI ERA5 archive](https://opus.nci.org.au/display/ERA5/ERA5+Community+Home) data to GRIB format
 
+# This fork
+
+This fork reverts back to the most recent tagged/released version (2.0.2). It uses the nci-intake-catalogue from the [CLEX CMS](https://github.com/coecms/nci-intake-catalogue), cloned to a gadi on gb02 (`/g/data/gb02/ab4502/nci-intake-catalogue/`). The era5 and era5-land catalogs are updated from there (using the `era5*/generate.sh` scripts).
+
+The changes here are small updates from 2.0.2 to reflect updates to intake and xarray in the more recent analysis3 environments on xp65. These changes have been tested on `conda/analysis3-25.08`.
+
+There are also changes to convert longitude slices to -180 to 180 (aligning with ERA5), although these need to be checked with other domains.
+
 ## Using era5grib
 
 To use era5grib you will need to be a member of the [hh5](https://my.nci.org.au/mancini/project/hh5/join) (conda), [rt52](https://my.nci.org.au/mancini/project/rt52/join) (ERA5) and [zz93](https://my.nci.org.au/mancini/project/zz93/join) (ERA5-land) projects at NCI

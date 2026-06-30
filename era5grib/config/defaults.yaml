@@ -20,14 +20,14 @@ static:
 equivalent_vars:
   10u: u10
   10v: v10
-regridding:
+regrid_params:
   ref_field: 2t
   ref_date: '20010101'
 dataset_tags:
   single-levels: surf
   pressure-levels: pl
 catalogue_paths: 
-  - /g/data/hh5/public/apps/nci-intake-catalogue/catalogue_new.yaml
+  - /g/data/gb02/ab4502/nci-intake-catalogue/catalogue_new.yaml
 catalogues:
   - era5_land
   - era5

@@ -85,10 +85,14 @@ def get_domain(fn: Optional[Path], polar: bool) -> Tuple[slice,slice]:
         lon_min = lons.min() - 1
         if lon_min <= 0.0:
             lon_min = None
+        elif lon_min > 180:
+            lon_min = lon_min - 360
 
         lon_max = lons.max() + 1
         if lon_max >= 359.75:
             lon_max = None
+        elif lon_max > 180:
+            lon_max = lon_max - 360
 
         ### Lats are backwards in ERA5
         return slice(lat_max, lat_min),slice(lon_min,lon_max)
@@ -115,14 +119,14 @@ def get_domain_with_buffer(lat_range: slice, lon_range: slice) -> Tuple[slice,sl
 
     lon_min = lon_range.start
     if lon_min:
-        if lon_min <= 1:
+        if lon_min <= -179:
             lon_min = None
         else:
             lon_min = lon_min - 1
 
     lon_max = lon_range.stop
     if lon_max:
-        if lon_max >= 358.75:
+        if lon_max >= 179:
             lon_max = None
         else:
             lon_max = lon_max + 1
